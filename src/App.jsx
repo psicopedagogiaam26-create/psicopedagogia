@@ -8,7 +8,7 @@ import {
 const COLS = ["pacientes","tutores","obrasSociales","turnos","sesiones","tests","cobros","anamnesis","informes"];
 
 const initData = {
-  profesional: { nombre: "Martín, Andrea L.", matricula: "MP-U Nº430", especialidad: "Lic. en Psicopedagogía", telefono: "", instagram: "", email: "", direccion: "Av. San Martín 1544 - Resistencia - Chaco", logo: "" },
+  profesional: { nombre: "Martín, Andrea Lorena", matricula: "MPU Nº430", especialidad: "Lic. en Psicopedagogía", telefono: "", instagram: "", email: "", direccion: "Av. San Martín 1544 - Resistencia - Chaco", logo: "" },
   pacientes: [], tutores: [], obrasSociales: [
     { id: "os1", nombre: "OSDE", cobertura: 70, demoraDias: 30 },
     { id: "os2", nombre: "PAMI", cobertura: 100, demoraDias: 45 },
