@@ -8,7 +8,7 @@ import {
 const COLS = ["pacientes","tutores","obrasSociales","turnos","sesiones","tests","cobros","anamnesis","informes"];
 
 const initData = {
-  profesional: { nombre: "Martín, Andrea L.", matricula: "MP-U Nº430", especialidad: "Lic. en Psicopedagogía", telefono: "", email: "", direccion: "Av. San Martín 1544 - Resistencia - Chaco", logo: "" },
+  profesional: { nombre: "Martín, Andrea L.", matricula: "MP-U Nº430", especialidad: "Lic. en Psicopedagogía", telefono: "", instagram: "", email: "", direccion: "Av. San Martín 1544 - Resistencia - Chaco", logo: "" },
   pacientes: [], tutores: [], obrasSociales: [
     { id: "os1", nombre: "OSDE", cobertura: 70, demoraDias: 30 },
     { id: "os2", nombre: "PAMI", cobertura: 100, demoraDias: 45 },
@@ -921,6 +921,48 @@ function Tests({ ctx }) {
   );
 }
 
+// ── Íconos de contacto del encabezado (SVG, color de la marca) ──
+const ICON_COLOR = "#6b5b8e";
+const ICONOS_CONTACTO = {
+  telefono: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="${ICON_COLOR}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>`,
+  instagram: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="${ICON_COLOR}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5.5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.6" cy="6.4" r="1.1" fill="${ICON_COLOR}" stroke="none"/></svg>`,
+  email: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="${ICON_COLOR}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2.5"/><path d="M3 6.5l9 6.5 9-6.5"/></svg>`,
+  direccion: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="${ICON_COLOR}" d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5z"/></svg>`,
+};
+const iconoDataUri = (k) => `data:image/svg+xml;charset=utf-8,${encodeURIComponent(ICONOS_CONTACTO[k])}`;
+
+// Convierte los íconos a PNG (Word no muestra SVG)
+const iconosPng = async (px = 64) => {
+  const out = {};
+  for (const k of Object.keys(ICONOS_CONTACTO)) {
+    out[k] = await new Promise((resolve) => {
+      const img = new Image();
+      img.onload = () => {
+        const c = document.createElement("canvas"); c.width = px; c.height = px;
+        c.getContext("2d").drawImage(img, 0, 0, px, px);
+        resolve(c.toDataURL("image/png"));
+      };
+      img.onerror = () => resolve("");
+      img.src = iconoDataUri(k);
+    });
+  }
+  return out;
+};
+
+const formatoInstagram = (ig) => {
+  const v = (ig || "").trim();
+  if (!v) return "";
+  return v.startsWith("@") ? v : "@" + v.replace(/^https?:\/\/(www\.)?instagram\.com\//i, "").replace(/\/$/, "");
+};
+
+// Líneas de contacto en el orden del encabezado
+const lineasContacto = (prof) => [
+  { k: "telefono", v: prof.telefono },
+  { k: "instagram", v: formatoInstagram(prof.instagram) },
+  { k: "email", v: prof.email },
+  { k: "direccion", v: prof.direccion },
+].filter(l => l.v);
+
 function InformeHeader({ prof, logoSrc }) {
   return (
     <div style={{display:"flex",justifyContent:"space-between",alignItems:"center",borderBottom:"2.5px solid #6b5b8e",paddingBottom:"1rem",marginBottom:"1.25rem"}}>
@@ -932,9 +974,12 @@ function InformeHeader({ prof, logoSrc }) {
         <div style={{fontWeight:500,fontSize:17,color:"#6b5b8e"}}>{prof.nombre}</div>
         <div style={{fontSize:15,color:"#7a6e64"}}>{prof.especialidad}</div>
         <div style={{fontSize:14,color:"#8a7e74"}}>{prof.matricula}</div>
-        {prof.telefono && <div style={{fontSize:14,color:"#8a7e74"}}>{prof.telefono}</div>}
-        {prof.email && <div style={{fontSize:14,color:"#8a7e74"}}>{prof.email}</div>}
-        <div style={{fontSize:14,color:"#8a7e74"}}>{prof.direccion}</div>
+        {lineasContacto(prof).map(l => (
+          <div key={l.k} style={{fontSize:14,color:"#8a7e74",display:"flex",alignItems:"center",justifyContent:"flex-end",gap:6}}>
+            <img src={iconoDataUri(l.k)} alt="" style={{width:14,height:14,flexShrink:0}} />
+            <span>{l.v}</span>
+          </div>
+        ))}
       </div>
     </div>
   );
@@ -1272,11 +1317,12 @@ function Informes({ ctx }) {
   if (preview) {
     const { inf, p } = preview;
 
-    const descargarWord = () => {
+    const descargarWord = async () => {
       const incl = inf.incluir || emptyInformePsico.incluir;
       const ts = (inf.selTests||[]).map(id=>data.tests.find(t=>t.id===id)).filter(Boolean)
         .sort((a,b) => (a.fecha||"") > (b.fecha||"") ? 1 : -1);
       const prof = data.profesional;
+      const iconos = await iconosPng();
       const nl2br = (s) => (s||"").replace(/\n/g, "<br/>");
       const seccion = (titulo, contenido, incluida=true) => {
         if (!incluida) return "";
@@ -1328,9 +1374,7 @@ function Informes({ ctx }) {
                 <div style="font-size:14pt;color:#6b5b8e;font-weight:bold;">${prof.nombre}</div>
                 <div>${prof.especialidad}</div>
                 <div>${prof.matricula}</div>
-                ${prof.telefono?`<div>${prof.telefono}</div>`:""}
-                ${prof.email?`<div>${prof.email}</div>`:""}
-                <div>${prof.direccion}</div>
+                ${lineasContacto(prof).map(l=>`<div>${iconos[l.k]?`<img src="${iconos[l.k]}" width="13" height="13" style="vertical-align:middle;" />&nbsp;`:""}${l.v}</div>`).join("")}
               </td>
             </tr>
           </table>
@@ -1635,6 +1679,7 @@ function Profesional({ ctx }) {
         <Field l="Matrícula" k="matricula" value={form.matricula} onChange={setField} />
         <Field l="Especialidad" k="especialidad" full value={form.especialidad} onChange={setField} />
         <Field l="Teléfono" k="telefono" value={form.telefono} onChange={setField} />
+        <Field l="Instagram" k="instagram" value={form.instagram||""} onChange={setField} />
         <Field l="Email" k="email" type="email" value={form.email} onChange={setField} />
         <Field l="Dirección del consultorio" k="direccion" full value={form.direccion} onChange={setField} />
       </div>
