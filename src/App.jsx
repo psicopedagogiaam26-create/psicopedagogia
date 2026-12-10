@@ -8,7 +8,7 @@ import {
 const COLS = ["pacientes","tutores","obrasSociales","turnos","sesiones","tests","cobros","anamnesis","informes"];
 
 const initData = {
-  profesional: { nombre: "Martín, Andrea Lorena", matricula: "MPU Nº430", especialidad: "Lic. en Psicopedagogía", telefono: "", instagram: "", email: "", direccion: "Av. San Martín 1544 - Resistencia - Chaco", logo: "" },
+  profesional: { nombre: "Martín, Andrea L.", matricula: "MP-U Nº430", especialidad: "Lic. en Psicopedagogía", telefono: "", instagram: "", email: "", direccion: "Av. San Martín 1544 - Resistencia - Chaco", logo: "" },
   pacientes: [], tutores: [], obrasSociales: [
     { id: "os1", nombre: "OSDE", cobertura: 70, demoraDias: 30 },
     { id: "os2", nombre: "PAMI", cobertura: 100, demoraDias: 45 },
@@ -970,13 +970,13 @@ function InformeHeader({ prof, logoSrc }) {
         {logoSrc ? <img src={logoSrc} alt="Logo" style={{width:100,height:100,objectFit:"contain",borderRadius:8}} />
           : <div style={{width:100,height:100,background:"#f5f1ec",borderRadius:8,border:"1px dashed #c8b8e8",display:"flex",alignItems:"center",justifyContent:"center",fontSize:12,color:"#b0a898",textAlign:"center",padding:8}}>Sin logo</div>}
       </div>
-      <div style={{textAlign:"right",lineHeight:1.7}}>
-        <div style={{fontWeight:500,fontSize:17,color:"#6b5b8e"}}>{prof.nombre}</div>
-        <div style={{fontSize:15,color:"#7a6e64"}}>{prof.especialidad}</div>
-        <div style={{fontSize:14,color:"#8a7e74"}}>{prof.matricula}</div>
+      <div style={{textAlign:"right",lineHeight:1.25}}>
+        <div style={{fontWeight:500,fontSize:17,color:"#6b5b8e",marginBottom:2}}>{prof.nombre}</div>
+        <div style={{fontSize:"10pt",color:"#7a6e64"}}>{prof.especialidad}</div>
+        <div style={{fontSize:"10pt",color:"#8a7e74"}}>{prof.matricula}</div>
         {lineasContacto(prof).map(l => (
-          <div key={l.k} style={{fontSize:14,color:"#8a7e74",display:"flex",alignItems:"center",justifyContent:"flex-end",gap:6}}>
-            <img src={iconoDataUri(l.k)} alt="" style={{width:14,height:14,flexShrink:0}} />
+          <div key={l.k} style={{fontSize:"10pt",color:"#8a7e74",display:"flex",alignItems:"center",justifyContent:"flex-end",gap:5}}>
+            <img src={iconoDataUri(l.k)} alt="" style={{width:12,height:12,flexShrink:0}} />
             <span>{l.v}</span>
           </div>
         ))}
@@ -1370,11 +1370,11 @@ function Informes({ ctx }) {
           <table style="width:100%;border-bottom:2px solid #6b5b8e;padding-bottom:12px;margin-bottom:16px;">
             <tr>
               <td style="width:110px;vertical-align:middle;">${logoSrc?`<img src="${logoSrc}" width="90" height="90" />`:""}</td>
-              <td style="text-align:right;vertical-align:middle;font-size:11pt;line-height:1.6;">
+              <td style="text-align:right;vertical-align:middle;font-size:10pt;line-height:100%;">
                 <div style="font-size:14pt;color:#6b5b8e;font-weight:bold;">${prof.nombre}</div>
-                <div>${prof.especialidad}</div>
-                <div>${prof.matricula}</div>
-                ${lineasContacto(prof).map(l=>`<div>${iconos[l.k]?`<img src="${iconos[l.k]}" width="13" height="13" style="vertical-align:middle;" />&nbsp;`:""}${l.v}</div>`).join("")}
+                <div style="margin:0;line-height:100%;">${prof.especialidad}</div>
+                <div style="margin:0;line-height:100%;">${prof.matricula}</div>
+                ${lineasContacto(prof).map(l=>`<div style="margin:0;line-height:100%;">${iconos[l.k]?`<img src="${iconos[l.k]}" width="11" height="11" style="vertical-align:middle;" />&nbsp;`:""}${l.v}</div>`).join("")}
               </td>
             </tr>
           </table>
